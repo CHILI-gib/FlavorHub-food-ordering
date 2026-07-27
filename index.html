@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlavorHub - Food Ordering</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Fast delivery • Fresh meals</p>
+        <h1>FlavorHub</h1>
+      </div>
+      <div class="top-actions">
+        <button id="employeeToggle" class="ghost-btn">Employee view</button>
+        <button id="cartButton" class="cart-btn">Cart <span id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="menu-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Today's selection</p>
+            <h2>Popular dishes</h2>
+          </div>
+          <p class="subtitle">Tap a meal to add it to your cart.</p>
+        </div>
+
+        <div id="menuGrid" class="menu-grid"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Your order</p>
+              <h3>Cart</h3>
+            </div>
+          </div>
+          <div id="cartItems" class="cart-items"></div>
+          <div class="summary">
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div class="summary-row"><span>Delivery</span><strong>$3.50</strong></div>
+            <div class="summary-row total"><span>Total</span><strong id="total">$3.50</strong></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Checkout</p>
+              <h3>Delivery details</h3>
+            </div>
+          </div>
+          <form id="checkoutForm" class="stack">
+            <label>
+              Name
+              <input id="customerName" required />
+            </label>
+            <label>
+              Address
+              <input id="customerAddress" required />
+            </label>
+            <label>
+              Phone
+              <input id="customerPhone" required />
+            </label>
+            <label>
+              Payment method
+              <select id="paymentMethod">
+                <option>Card</option>
+                <option>Cash</option>
+                <option>Wallet</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Place order</button>
+          </form>
+          <p id="checkoutMessage" class="message"></p>
+        </section>
+      </aside>
+    </main>
+
+    <section id="employeePanel" class="employee-panel hidden">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Staff access</p>
+          <h2>Customer orders</h2>
+        </div>
+        <button id="closeEmployee" class="ghost-btn">Close</button>
+      </div>
+      <div id="employeeOrders" class="employee-orders"></div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
